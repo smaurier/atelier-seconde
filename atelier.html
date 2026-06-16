@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Les balises <head> contiennent les infos invisibles de la page -->
+  <meta charset="UTF-8">
+  <title>Mon Atelier Dev</title>
+
+  <style>
+    /* ================================================
+       CSS — le STYLE de la page
+       C'est ici qu'on change les couleurs, les tailles,
+       les polices... tout ce qui est visuel.
+    ================================================ */
+
+    /* Variable CSS — change la couleur ici, elle s'applique partout */
+    :root {
+      --couleur-fond: #4A90D9;
+    }
+
+    body {
+      /* Couleur d'arrière-plan — essaie de changer --couleur-fond ci-dessus ! */
+      background-color: var(--couleur-fond);
+
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      /* Style du titre */
+      color: white;
+      font-size: 2.5rem;
+    }
+
+    #compteur {
+      /* Style du nombre affiché */
+      font-size: 6rem;
+      font-weight: bold;
+      color: white;
+      margin: 10px 0;
+    }
+
+    button {
+      /* Style du bouton */
+      font-size: 1.2rem;
+      padding: 12px 32px;
+      background-color: white;
+      color: var(--couleur-fond);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================
+       HTML — la STRUCTURE de la page
+       Les balises définissent les éléments visibles :
+       titres, textes, boutons, images...
+  ================================================ -->
+
+  <!-- Le titre principal — change le texte entre les balises -->
+  <h1>Mon super compteur</h1>
+
+  <!-- La zone qui affiche le nombre (id="compteur" permet au JS de la trouver) -->
+  <p id="compteur">0</p>
+
+  <!-- Le bouton — onclick= indique quelle fonction appeler au clic -->
+  <button onclick="incrementer()">Cliquer !</button>
+
+
+  <script>
+    // ================================================
+    // JavaScript — le COMPORTEMENT de la page
+    // C'est ici qu'on dit QUOI faire quand quelque chose
+    // se passe (un clic, un chargement, un chrono...)
+    // ================================================
+
+    // Cette variable stocke le nombre actuel
+    // Essaie de changer la valeur de départ !
+    let nombre = 0;
+
+    // Cette fonction s'exécute à chaque clic sur le bouton
+    function incrementer() {
+      nombre = nombre + 1;  // On ajoute 1 au nombre
+
+      // On met à jour l'affichage dans la page
+      document.getElementById("compteur").innerText = nombre;
+    }
+
+  </script>
+</body>
+</html>
